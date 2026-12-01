@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f4ee">
+<meta name="description" content="Dein Lernraum für deutsche Serien, aktiven Wortschatz und Gespräche.">
+<title>C1 Meister · Dein Deutsch-Lernraum</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
+<script src="./learning-data.js" defer></script>
+<script src="./prompts.js" defer></script>
+<script src="./app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main" id="skip">Zum Inhalt</a>
+<aside class="sidebar">
+  <a class="brand" href="#heute" aria-label="C1 Meister, Heute"><span class="brand-mark"><i data-icon="book"></i></span><span>C1 Meister<small>Deutsch lernen</small></span></a>
+  <nav class="nav" aria-label="Hauptnavigation">
+    <a href="#heute" data-nav="heute"><i data-icon="home"></i>Heute</a>
+    <a href="#lernen" data-nav="lernen"><i data-icon="headphones"></i>Lerneinheit</a>
+    <a href="#wortschatz" data-nav="wortschatz"><i data-icon="book"></i>Wortschatz</a>
+    <a href="#prompts" data-nav="prompts"><i data-icon="pen"></i>Prompts</a>
+    <a href="#verlauf" data-nav="verlauf"><i data-icon="archive"></i>Verlauf</a>
+  </nav>
+  <div class="side-footer"><span class="avatar">C1</span><span><strong>Mein Lernraum</strong><small>Auf diesem Gerät</small></span></div>
+</aside>
+<main id="main" tabindex="-1"></main>
+<div id="status" role="status" aria-live="polite"></div>
+</body>
+</html>
