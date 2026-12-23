@@ -1,9 +1,9 @@
-import {aurora} from "./aurora.js";
+import {aurora} from "./aurora.js?v=photos3";
 import * as pdfjsLib from "./vendor/pdfjs/pdf.min.mjs";
 import { chapters, defaultSelection } from "./modules.js";
 import { buildNoApiPrompt } from "./teacher-prompt.js";
 import { loadBook, loadProgress, saveBook, saveProgress } from "./storage.js";
-import { initFlashcards } from "./flashcards.js?v=aurora1";
+import { initFlashcards } from "./flashcards.js?v=photos3";
 import { initMotivation } from "./motivation.js?v=aurora1";
 const pdfAssetUrl = (name) => new URL("./vendor/pdfjs/" + name, import.meta.url).href;
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfAssetUrl("pdf.worker.min.mjs");

@@ -198,3 +198,50 @@
 .deck-tool-buttons .deck-import {position:relative}
 .deck-tool-buttons .deck-import input {display:block;position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
 .deck-import:focus-within {outline:3px solid var(--teal);outline-offset:3px}
+
+/* Word cards */
+html[data-theme] #vocabularyWorkspace .study-flashcard {
+  background: linear-gradient(148deg,#1e315b,#12203e 65%,#24214b);
+  border:1px solid #526897;
+  box-shadow:0 14px 35px #07112533;
+  width:min(100%,740px);
+  min-height:435px;
+  padding:clamp(14px,2vw,24px);
+  grid-template-columns:minmax(0,1fr);
+}
+.study-flashcard::before{display:none}
+.card-image{height:225px;margin:14px 0 18px}
+
+
+
+
+.card-image.image-loading::after{inset:auto auto 8px 10px;border-radius:12px;padding:6px 12px;background:#101635db;font-size:13px}
+.study-flashcard.revealed .card-image{height:175px}
+
+.study-flashcard .flashcard-content{grid-template-columns:minmax(0,1fr);width:100%;overflow-wrap:anywhere}
+.study-flashcard .flashcard-content h3{font:800 clamp(28px,3vw,42px)/1.22 Manrope,system-ui;letter-spacing:-.035em;text-wrap:balance;color:white;hyphens:auto}
+.study-flashcard .recall-prompt{font:500 16px/1.55 Manrope,system-ui;color:#d3def5}
+.study-flashcard.revealed .flashcard-answer{width:100%;border:0;text-align:left;gap:13px;padding:0;margin:18px 0 0}
+.flashcard-answer>div{padding:0 0 0 16px;border-left:3px solid #59eaff}
+.flashcard-answer>div+div{border-color:#b69aff}
+.word-label{display:block;font:800 12px/1.6 Manrope,sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#73eafc}
+.flashcard-answer>div+div .word-label{color:#d0b9ff}
+.study-flashcard .flashcard-answer p{color:#f4f8ff;font:600 clamp(17px,1.5vw,20px)/1.55 Manrope,system-ui;letter-spacing:0;margin:4px 0 0;user-select:text}
+.flashcard-answer p[dir=auto]{direction:revert}
+.flashcard-answer mark{color:#94f6ff;background:#28c3dd24;padding:0 3px;border-radius:5px;font-weight:800}
+
+.flashcard-answer small{text-align:center;color:#c0ceeb;font-size:13px}
+.study-flashcard .flashcard-controls :is(button,a){font:700 14px/1.4 Manrope,system-ui;padding:10px 13px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center}
+.study-flashcard .flashcard-controls [data-action=flip]{background:#66e0ff;color:#06192c;border-color:transparent}
+.study-flashcard .flashcard-controls .youglish-link{background:#423770;color:#f6f2ff;border-color:#7963b9}
+
+.word-list-card .word-list-copy :is(strong,span){white-space:normal;overflow-wrap:anywhere;line-height:1.5;font-size:15px}
+.word-list-card .word-list-copy strong{font-size:17px}
+.word-list-card .word-list-image{min-width:0;min-height:0}
+
+.art-source{margin:16px 0 0;font-size:13px;color:var(--muted)}
+.art-source a{color:var(--teal)}
+@media(max-width:600px){.study-flashcard .card-image{height:164px}.study-flashcard .flashcard-controls :is(button,a){font-size:13px;flex:auto}.word-list-card{grid-template-columns:54px minmax(0,1fr) auto}.word-list-card .word-list-image{width:54px;height:54px}}
+
+
+.photo-status{display:grid;place-items:center;position:absolute;inset:0;font:600 14px Manrope;color:inherit;text-align:center}.word-list-image{position:relative}.word-list-image .photo-status{font-size:11px}.card-image img,.word-list-image img{position:relative}.card-image img{object-position:50% 47%}

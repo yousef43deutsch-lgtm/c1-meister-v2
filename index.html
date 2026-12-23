@@ -14,7 +14,7 @@
       }
     </script>
     <link rel="stylesheet" href="./styles.css" />
-    <link rel="stylesheet" href="./flashcards.css?v=3" />
+    <link rel="stylesheet" href="./flashcards.css?v=photos3" />
     <link rel="stylesheet" href="./motivation.css?v=1.5.1" />
   <link rel="stylesheet" href="aurora.css">
 </head>
@@ -238,14 +238,14 @@
           <div class="vocabulary-hero-copy">
             <span class="vocabulary-kicker">WORTTRAINER C1 · OHNE KI-KOSTEN</span>
             <h2>Deutsche Wörter so lernen, <span>dass sie bleiben</span></h2>
-            <p>Aktives Abrufen, verteiltes Wiederholen, freie Wikimedia-Bilder, deutsche Aussprache und optionales Sprechtraining mit ChatGPT.</p>
+            <p>Aktives Abrufen, verteiltes Wiederholen, Online-Fotos, deutsche Aussprache und optionales Sprechtraining mit ChatGPT.</p>
             <div class="vocabulary-hero-actions">
               <label>
                 <span>Modulwortschatz</span>
                 <select id="flashcardModuleSelect"></select>
               </label>
               <button id="addModuleWords" class="primary-button" type="button">Modulwörter hinzufügen</button>
-              <button id="shareVocabularyPrompt" class="voice-coach-button" type="button">🎙 Mit ChatGPT sprechen</button>
+              <button id="shareVocabularyPrompt" class="voice-coach-button" type="button">Mit ChatGPT sprechen</button>
             </div>
           </div>
           <div class="vocabulary-stats" aria-label="Wortschatzstatistik">
@@ -294,7 +294,7 @@
               <textarea id="vocabularyInput" dir="ltr" spellcheck="false" placeholder="der Zeitdruck | das Gefühl, zu wenig Zeit zu haben | Unter Zeitdruck mache ich mehr Fehler. | Zeitdruck&#10;zuverlässig | Absprachen sicher einhaltend | Sie ist äußerst zuverlässig."></textarea>
               <label class="auto-image-option">
                 <input id="autoImageSearch" type="checkbox" />
-                <span><b>Freies Bild automatisch suchen</b><small>Direkte Suche in Wikimedia Commons, ohne kostenpflichtige API.</small></span>
+                <span><b>Modulfotos automatisch laden</b><small>Fotos von Pexels und Wikimedia Commons. Für eigene Wörter wählst du „Foto suchen“.</small></span>
               </label>
               <button id="createVocabularyCards" class="primary-button full-width" type="button">Karten erstellen</button>
               <p id="vocabularyInputStatus" class="tool-status" aria-live="polite"></p>
@@ -459,6 +459,6 @@
 
     <div id="motivationToasts" class="motivation-toasts" aria-live="polite" aria-atomic="true"></div>
 
-    <script type="module" src="./app.js?v=aurora1"></script>
+    <script type="module" src="./app.js?v=photos3"></script>
   </body>
 </html>

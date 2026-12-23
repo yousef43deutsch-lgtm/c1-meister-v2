@@ -1,7 +1,7 @@
 import icons from "./art/icons.js";
 import { panorama } from "./landscape.js";
 import { training } from "./training.js";
-import { backup } from "./backup.js";
+import { backup } from "./backup.js?v=photos3";
 import { isDue } from "./flashcard-core.js?v=3";
 const $ = (s) => document.querySelector(s);
 const icon = (id) =>

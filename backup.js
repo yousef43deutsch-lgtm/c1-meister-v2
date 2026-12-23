@@ -1,4 +1,4 @@
-import { validImportedCard } from "./flashcards.js?v=aurora1";
+import { validImportedCard } from "./flashcards.js?v=photos3";
 import { normalizeMotivationState } from "./motivation-core.js";
 const C = "deutschmeister-flashcards-v1",
   M = "deutschmeister-motivation-v1",
