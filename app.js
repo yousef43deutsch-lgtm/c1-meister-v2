@@ -1,9 +1,10 @@
+import {aurora} from "./aurora.js";
 import * as pdfjsLib from "./vendor/pdfjs/pdf.min.mjs";
 import { chapters, defaultSelection } from "./modules.js";
 import { buildNoApiPrompt } from "./teacher-prompt.js";
-import { deleteBook, loadBook, loadProgress, saveBook, saveProgress } from "./storage.js";
-import { initFlashcards } from "./flashcards.js?v=3";
-import { initMotivation } from "./motivation.js?v=1.5.1";
+import { loadBook, loadProgress, saveBook, saveProgress } from "./storage.js";
+import { initFlashcards } from "./flashcards.js?v=aurora1";
+import { initMotivation } from "./motivation.js?v=aurora1";
 const pdfAssetUrl = (name) => new URL("./vendor/pdfjs/" + name, import.meta.url).href;
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfAssetUrl("pdf.worker.min.mjs");
 
@@ -217,10 +218,11 @@ function renderModuleGuide() {
 
 async function selectModule(chapter, module) {
   if (selectedModule !== module && timerHandle) finishLesson();
+  if($("#lessonNote").value) localStorage.setItem("dm-draft-"+selectedModule.id,$("#lessonNote").value);
   selectedChapter = chapter;
   selectedModule = module;
   elements.includeCheckpoint.checked = false;
-  $("#lessonNote").value = "";
+  $("#lessonNote").value = localStorage.getItem("dm-draft-"+module.id)||"";
   $("#noteStatus").textContent = "";
   localStorage.setItem("aspekte-module", module.id);
   renderTranscript();
@@ -402,6 +404,7 @@ async function copyText(text, button, label = button.textContent) {
     let copied = false;
     try { copied = document.execCommand("copy"); } catch {}
     if (!prompt) input.remove();
+    if (!copied && button.id==="copyDirect") {openFallbackPrompt();elements.fallbackPromptText.select()}
     if (copied || !prompt) button.focus();
     button.textContent = copied ? "Kopiert ✓" : prompt ? "Markiert · bitte kopieren" : "Kopieren fehlgeschlagen";
   }
@@ -463,7 +466,7 @@ async function shareFallbackPrompt() {
 }
 
 function openChatGpt() {
-  window.open("https://chatgpt.com/", "_blank", "noopener,noreferrer");
+  window.open("https://chatgpt.com/", "_blank", "popup,width=780,height=850,noopener,noreferrer");
 }
 
 function downloadFallbackPrompt() {
@@ -552,9 +555,11 @@ $("#noteForm").addEventListener("submit", (event) => {
     renderTranscript();
   }
   input.value = "";
+  localStorage.removeItem("dm-draft-"+selectedModule.id);
   $("#noteStatus").textContent = "Gespeichert.";
 });
 elements.clearTranscript.addEventListener("click", () => {
+  if(!confirm("Notizen dieses Moduls löschen?")) return;
   delete transcripts[selectedModule.id];
   localStorage.setItem("aspekte-module-transcripts", JSON.stringify(transcripts));
   renderTranscript();
@@ -590,6 +595,7 @@ async function init() {
   const id = localStorage.getItem("aspekte-module");
   const chapter = chapters.find((item) => item.modules.some((module) => module.id === id));
   await selectModule(chapter || selectedChapter, chapter?.modules.find((module) => module.id === id) || selectedModule);
+  aurora({chapters,progress,motivation,flashcards,selectModule,begin:()=>{if(!timerHandle)startTimer();motivation.ensureStudyTimer()},current:()=>selectedModule,copyText,openChatGpt});
   try {
     const saved = await loadBook();
     if (saved) {
@@ -600,7 +606,7 @@ async function init() {
     }
   } catch (error) {
     console.error(error);
-    await deleteBook().catch(() => {});
+    // Keep the stored file intact on a rendering error.
     elements.uploadStatus.textContent = "Die gespeicherte Datei konnte nicht geöffnet werden. Wähle das Buch erneut aus.";
   }
 }

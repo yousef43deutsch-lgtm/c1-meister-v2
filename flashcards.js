@@ -77,7 +77,7 @@ function safeImage(image) {
   }
 }
 
-function validImportedCard(card) {
+export function validImportedCard(card) {
   if (!card || typeof card !== "object" || !String(card.term || "").trim() || !String(card.meaning || "").trim()) return null;
   const now = new Date().toISOString();
   return {
@@ -482,7 +482,7 @@ export function initFlashcards({ chapters, initialModuleId, onCardReviewed = () 
     const incoming = createModuleCards(module);
     const existingIds = new Set(state.cards.map((card) => card.id));
     const added = incoming.filter((card) => !existingIds.has(card.id));
-    state.cards = mergeCards(state.cards, incoming);
+    state.cards = mergeCards(state.cards, incoming.filter(c=>!state.cards.some(x=>x.term===c.term&&x.meaning===c.meaning)));
     saveState();
     rebuildQueue({ resetSession: true });
     elements.inputStatus.textContent = added.length
@@ -511,7 +511,7 @@ export function initFlashcards({ chapters, initialModuleId, onCardReviewed = () 
     const now = new Date().toISOString();
     const affected = [];
     for (const entry of parsed) {
-      const existing = state.cards.find((card) => card.moduleId === currentModuleId && card.term.toLocaleLowerCase("de") === entry.term.toLocaleLowerCase("de"));
+      const existing = state.cards.find((card) => card.term.trim() === entry.term.trim() && card.meaning.trim() === entry.meaning.trim());
       if (existing) {
         Object.assign(existing, {
           meaning: entry.meaning,
@@ -582,8 +582,7 @@ export function initFlashcards({ chapters, initialModuleId, onCardReviewed = () 
     elements.vocabularyWorkspace.classList.remove("workspace-hidden");
     elements.lessonViewButton.classList.remove("active");
     elements.vocabViewButton.classList.add("active");
-    if (!deckCards().length) await addCurrentModuleCards({ automatic: true });
-    else renderAll();
+    renderAll();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -633,7 +632,8 @@ export function initFlashcards({ chapters, initialModuleId, onCardReviewed = () 
       const parsed = JSON.parse(await file.text());
       const cards = Array.isArray(parsed.cards) ? parsed.cards.map(validImportedCard).filter(Boolean) : [];
       if (!cards.length) throw new Error("Die Sicherungsdatei enthält keine gültigen Karten.");
-      state.cards = mergeCards(state.cards, cards, { restoreReviews: true });
+      const same=(x,y)=>x.term.trim()===y.term.trim() && x.meaning.trim()===y.meaning.trim();
+      for(const c of cards){const found=state.cards.find(x=>same(x,c));if(found)c.id=found.id;else if(state.cards.some(x=>x.id===c.id))c.id=randomId();state.cards=mergeCards(state.cards,[c],{restoreReviews:true})}
       state.reviewDates = { ...state.reviewDates, ...(parsed.reviewDates || {}) };
       saveState();
       elements.inputStatus.textContent = `${cards.length} Karten erfolgreich importiert.`;
@@ -669,7 +669,7 @@ export function initFlashcards({ chapters, initialModuleId, onCardReviewed = () 
     if (rating) rateCard(rating);
   });
   document.addEventListener("keydown", (event) => {
-    if (!isVocabularyView || event.defaultPrevented || event.target.closest("input,textarea,select,button,a,summary,[contenteditable]")) return;
+    if (document.querySelector(".app-shell").dataset.view!=="words" || document.querySelector("dialog[open]") || !isVocabularyView || event.defaultPrevented || event.target.closest("input,textarea,select,button,a,summary,[contenteditable]")) return;
     if (event.code === "Space") {
       event.preventDefault();
       flipCard();
@@ -683,6 +683,8 @@ export function initFlashcards({ chapters, initialModuleId, onCardReviewed = () 
   rebuildQueue({ resetSession: true });
 
   return {
+    cards:()=>state.cards,
+    manual(id,rating){const i=state.cards.findIndex(c=>c.id===id);if(i<0)return;const card=state.cards[i];state.cards[i]=scheduleCard(card,rating);state.reviewDates[dateKey()]=true;reviewedInSession.add(id);saveState();onCardReviewed(card,isDue(card));rebuildQueue()},
     setActiveModule(moduleId) {
       setModule(moduleId);
     },

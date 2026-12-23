@@ -201,7 +201,7 @@ export function initMotivation({ getStudyContext } = {}) {
     elements.studyToday.textContent = formatDuration(summary.todaySeconds);
     elements.studyWeek.textContent = formatDuration(summary.last7Seconds);
     elements.studyTotal.textContent = formatDuration(summary.totalSeconds);
-    elements.studySessions.textContent = summary.sessions.toLocaleString("de-DE");
+    elements.studySessions.textContent = (summary.sessions+(state.study.legacySessions||0)).toLocaleString("de-DE");
     elements.studyCurrentStreak.textContent = summary.currentStreak + (summary.currentStreak === 1 ? " Tag" : " Tage");
     elements.studyBestStreak.textContent = summary.bestStreak + (summary.bestStreak === 1 ? " Tag" : " Tage");
     renderStudyCalendar();
@@ -580,6 +580,7 @@ export function initMotivation({ getStudyContext } = {}) {
   }, 1000);
 
   return {
+    award,
     recordCardReview,
     recordHomework,
     recordModule,

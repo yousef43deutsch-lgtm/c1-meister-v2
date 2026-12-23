@@ -4,37 +4,35 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0f766e" />
-    <title>DeutschMeister C1</title>
+    <link rel="icon" href="data:,"><title>DeutschMeister C1</title>
     <script>
       try {
         const savedTheme = localStorage.getItem("aspekte-theme");
-        document.documentElement.dataset.theme = savedTheme === "dark" ? "dark" : "light";
+        document.documentElement.dataset.theme = savedTheme === "light" ? "light" : "dark";
       } catch {
         document.documentElement.dataset.theme = "light";
       }
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="./styles.css" />
     <link rel="stylesheet" href="./flashcards.css?v=3" />
     <link rel="stylesheet" href="./motivation.css?v=1.5.1" />
-  </head>
+  <link rel="stylesheet" href="aurora.css">
+</head>
   <body>
-    <div class="app-shell">
+    <div class="app-shell" data-view="map">
       <header class="topbar">
         <div class="brand">
           <div class="brand-mark">D</div>
           <div>
             <h1>DeutschMeister <span>C1</span></h1>
-            <p>Dein persönlicher Lehrer für Aspekte neu</p>
+            <p>Aspekte neu · Deutsch C1</p>
           </div>
         </div>
         <div class="top-actions">
           <nav class="workspace-switcher" aria-label="Arbeitsbereiche">
-            <button id="lessonViewButton" class="active" type="button">Unterricht</button>
+            <button id="pathTab">Lernpfad</button><button id="lessonViewButton" class="active" type="button">Lernraum</button>
             <button id="vocabViewButton" type="button">Wörter <span id="dueCardsBadge">0</span></button>
-          </nav>
+          <button id="trainTab">Training</button></nav>
           <span id="bookBadge" class="status-pill warning"><i></i> Buch fehlt</span>
           <button id="themeToggle" class="theme-toggle" type="button" aria-pressed="false" title="Dunkelmodus aktivieren">
             <span id="themeIcon" aria-hidden="true">☾</span>
@@ -42,7 +40,7 @@
           </button>
           <button id="changeBookButton" class="ghost-button">Buch hinzufügen</button>
         </div>
-      </header>
+      </header><main id="atlas"></main><dialog id="sheet"></dialog>
 
       <section class="prompt-strip panel" aria-label="Unterricht mit ChatGPT">
         <div><span class="eyebrow">UNTERRICHT</span><strong>Mit deinem Modulprompt lernen</strong>
@@ -135,7 +133,7 @@
               <div id="timer" class="timer" role="timer">00:00</div>
             </div>
             <div class="session-actions">
-              <button id="startButton" class="primary-button" type="button">Stunde starten</button>
+              <button id="startButton" class="chip" type="button">Vorschau</button>
               <button id="endLesson" class="secondary-button" type="button" disabled>Stunde beenden</button>
             </div>
             <div class="quick-commands">
@@ -295,7 +293,7 @@
               <p>Eine Zeile pro Wort: <b>Wort | deutsche Erklärung | Beispielsatz | Bildsuche</b></p>
               <textarea id="vocabularyInput" dir="ltr" spellcheck="false" placeholder="der Zeitdruck | das Gefühl, zu wenig Zeit zu haben | Unter Zeitdruck mache ich mehr Fehler. | Zeitdruck&#10;zuverlässig | Absprachen sicher einhaltend | Sie ist äußerst zuverlässig."></textarea>
               <label class="auto-image-option">
-                <input id="autoImageSearch" type="checkbox" checked />
+                <input id="autoImageSearch" type="checkbox" />
                 <span><b>Freies Bild automatisch suchen</b><small>Direkte Suche in Wikimedia Commons, ohne kostenpflichtige API.</small></span>
               </label>
               <button id="createVocabularyCards" class="primary-button full-width" type="button">Karten erstellen</button>
@@ -461,6 +459,6 @@
 
     <div id="motivationToasts" class="motivation-toasts" aria-live="polite" aria-atomic="true"></div>
 
-    <script type="module" src="./app.js?v=3"></script>
+    <script type="module" src="./app.js?v=aurora1"></script>
   </body>
 </html>
